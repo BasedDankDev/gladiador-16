@@ -12,9 +12,6 @@ export const LAUNCH = {
   kicker: "Nuevo lanzamiento",
   headline: ["LOCOS", "POR VOS"],
   backLine: "Valientes por siempre",
-  story:
-    "El sábado juega El Monstruo, juega La Cueva y jugamos todos. " +
-    "Morado de pies a cabeza, un estampado que no para de reír y detalles en verde neón: demostrá tu locura.",
   // Franja de partido: se oculta sola después de "until".
   matchday: {
     label: "Semifinal",

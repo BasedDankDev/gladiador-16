@@ -23,7 +23,6 @@ export default function LaunchHero() {
           <h1 className="font-marker -mt-1 text-[22vw] leading-[0.9] text-[#4cc552] drop-shadow-[0_0_30px_rgba(76,197,82,0.35)] md:text-[9.5vw]">
             Locos por Vos
           </h1>
-          <p className="mt-6 max-w-md text-sm leading-relaxed text-white/75 md:text-base">{LAUNCH.story}</p>
 
           {LAUNCH.price !== null && <p className="mt-5 text-3xl font-black">{formatCRC(LAUNCH.price)}</p>}
 
