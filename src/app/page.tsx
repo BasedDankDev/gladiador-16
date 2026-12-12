@@ -1,6 +1,7 @@
 import Header from "@/components/Header";
 import LaunchHero from "@/components/launch/LaunchHero";
 import LaunchMarquee from "@/components/launch/LaunchMarquee";
+import MatchdayStrip from "@/components/launch/MatchdayStrip";
 import LaunchVersions from "@/components/launch/LaunchVersions";
 import LaunchStory from "@/components/launch/LaunchStory";
 import FeaturedGrid from "@/components/FeaturedGrid";
@@ -15,6 +16,7 @@ export default function Home() {
       <Header />
       <main>
         <LaunchHero />
+        <MatchdayStrip />
         <LaunchMarquee />
         <LaunchVersions />
         <LaunchStory />

@@ -28,9 +28,9 @@ export default function LaunchImage({
       <div
         role="img"
         aria-label={alt}
-        className={`launch-ha-bg flex items-center justify-center bg-[#4a1592] ${className}`}
+        className={`flex items-center justify-center bg-gradient-to-br from-[#2a1450] via-[#1a1a22] to-[#0f3b33] ${className}`}
       >
-        <span className="text-[#b6f23c] text-xs tracking-[0.3em] uppercase">Locos por vos</span>
+        <span className="font-marker text-2xl text-[#4cc552]/80">Locos por Vos</span>
       </div>
     );
   }

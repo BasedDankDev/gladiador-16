@@ -84,10 +84,10 @@ export default function PersonalizePanel({
           aria-checked={enabled}
           aria-label="Personalizar camiseta"
           onClick={() => onToggle(!enabled)}
-          className={`relative h-7 w-12 shrink-0 rounded-full transition-colors ${enabled ? "bg-[#b6f23c]" : "bg-white/20"}`}
+          className={`relative h-7 w-12 shrink-0 rounded-full transition-colors ${enabled ? "bg-[#7cff5b]" : "bg-white/20"}`}
         >
           <span
-            className={`absolute top-1 h-5 w-5 rounded-full bg-[#2a0a57] transition-all ${enabled ? "left-6" : "left-1"}`}
+            className={`absolute top-1 h-5 w-5 rounded-full bg-black transition-all ${enabled ? "left-6" : "left-1"}`}
           />
         </button>
       </div>
@@ -101,7 +101,7 @@ export default function PersonalizePanel({
               onChange={(e) => onName(normalizeName(e.target.value))}
               placeholder="EJ. LÓPEZ"
               autoComplete="off"
-              className="mt-1 w-full border border-white/20 bg-black px-3 py-2.5 text-sm uppercase tracking-widest outline-none focus:border-[#b6f23c]"
+              className="mt-1 w-full border border-white/20 bg-black px-3 py-2.5 text-sm uppercase tracking-widest outline-none focus:border-[#7cff5b]"
             />
             <span className="text-[10px] text-white/40">
               {countLetters(name)} / {PERSONALIZATION_MAX_LETTERS} letras
@@ -115,7 +115,7 @@ export default function PersonalizePanel({
               placeholder="00"
               inputMode="numeric"
               autoComplete="off"
-              className="mt-1 w-full border border-white/20 bg-black px-3 py-2.5 text-center text-sm tracking-widest outline-none focus:border-[#b6f23c]"
+              className="mt-1 w-full border border-white/20 bg-black px-3 py-2.5 text-center text-sm tracking-widest outline-none focus:border-[#7cff5b]"
             />
             <span className="text-[10px] text-white/40">0 a 99</span>
           </label>

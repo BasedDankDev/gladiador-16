@@ -48,7 +48,7 @@ export default function CartDrawer() {
                   <h3 className="text-xs font-medium uppercase truncate">{item.name}</h3>
                   {item.size && <p className="text-[10px] text-white/40 mt-0.5">Talla: {item.size}</p>}
                   {item.customName && (
-                    <p className="text-[10px] text-[#b6f23c] mt-0.5">Personalizada: {item.customName} #{item.customNumber}</p>
+                    <p className="text-[10px] text-[#7cff5b] mt-0.5">Personalizada: {item.customName} #{item.customNumber}</p>
                   )}
                   <p className="text-sm font-medium mt-1">₡{item.price.toLocaleString()}</p>
                   <div className="flex items-center gap-3 mt-2">

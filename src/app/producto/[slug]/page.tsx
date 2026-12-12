@@ -333,7 +333,7 @@ export default function ProductPage({ params }: { params: Promise<{ slug: string
                   : `AGREGAR AL CARRITO · ₡${(unitPrice * quantity).toLocaleString()}`}
               </button>
               {!personalizationReady && (
-                <p className="mt-2 text-[11px] text-[#b6f23c]">Escribí el nombre y el número para agregarla al carrito.</p>
+                <p className="mt-2 text-[11px] text-[#7cff5b]">Escribí el nombre y el número para agregarla al carrito.</p>
               )}
 
               {/* Shipping note */}

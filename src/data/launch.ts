@@ -13,12 +13,18 @@ export const LAUNCH = {
   headline: ["LOCOS", "POR VOS"],
   backLine: "Valientes por siempre",
   story:
-    "Morado de pies a cabeza, un estampado que no para de reír y detalles en verde neón. " +
-    "Una camiseta hecha para la afición que vive el Saprissa sin medida.",
+    "El sábado juega El Monstruo, juega La Cueva y jugamos todos. " +
+    "Morado de pies a cabeza, un estampado que no para de reír y detalles en verde neón: demostrá tu locura.",
+  // Franja de partido: se oculta sola después de "until".
+  matchday: {
+    label: "Semifinal",
+    lines: ["12 DIC · 8:00 PM", "EN LA CUEVA", "LA CUEVA SE VUELVE UN MANICOMIO"],
+    until: "2026-12-13T06:00:00-06:00",
+  },
   details: [
-    "Estampado sublimado en todo el cuerpo",
+    "Símbolos de cartas en los bordes de las mangas",
     "Cuello polo con botones y detalle verde neón",
-    "Puños con ribete de diamantes neón",
+    "Estampado de \"HA HA\" en todo el cuerpo",
     "\"Valientes por siempre · Locos por vos\" en la espalda",
   ],
 };

@@ -1,30 +1,37 @@
 import Link from "next/link";
 import LaunchImage from "./LaunchImage";
+import CardFrame, { SUITS } from "./CardFrame";
 import { LAUNCH, LAUNCH_VERSIONS, formatCRC } from "@/data/launch";
+
+const TILTS = [-2, 1, -1];
 
 export default function LaunchVersions() {
   return (
-    <section className="bg-[#1a0638] px-5 py-16 text-white md:px-12 md:py-24">
-      <div className="mx-auto max-w-7xl">
-        <p className="text-xs uppercase tracking-[0.35em] text-[#b6f23c]">Elegí la tuya</p>
-        <h2 className="mt-2 text-4xl font-black uppercase tracking-tighter md:text-6xl">Para toda la familia morada</h2>
+    <section className="relative overflow-hidden bg-[#0d0d10] px-5 py-20 text-white md:px-12 md:py-28">
+      <div className="pointer-events-none absolute left-1/2 top-0 h-[500px] w-[900px] -translate-x-1/2 rounded-full bg-[#5b21b6]/20 blur-[140px]" />
+      <div className="relative mx-auto max-w-7xl">
+        <p className="font-marker text-2xl text-[#4cc552] md:text-3xl">Elegí tu carta</p>
+        <h2 className="mt-1 text-4xl font-black uppercase leading-[0.95] tracking-tighter md:text-6xl">
+          Todos estamos locos
+        </h2>
 
-        <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-3">
-          {LAUNCH_VERSIONS.map((v) => (
+        <div className="mt-12 grid grid-cols-1 gap-10 sm:grid-cols-3 sm:gap-6">
+          {LAUNCH_VERSIONS.map((v, i) => (
             <Link key={v.key} href={`/producto/${v.slug}`} className="group block">
-              <div className="relative aspect-[3/4] overflow-hidden bg-[#2a0a57]">
-                <LaunchImage src={v.images[2]} alt={`${LAUNCH.name} ${v.label} - frente`} className="absolute inset-0 h-full w-full transition-opacity duration-500 group-hover:opacity-0" />
-                <LaunchImage src={v.images[1]} alt={`${LAUNCH.name} ${v.label} - espalda`} className="absolute inset-0 h-full w-full opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
-                <span className="absolute left-3 top-3 bg-[#b6f23c] px-2 py-1 text-[10px] font-bold uppercase tracking-[0.2em] text-[#2a0a57]">Nuevo</span>
-              </div>
-              <div className="mt-4 flex items-baseline justify-between gap-3">
+              <CardFrame suit={SUITS[i % SUITS.length]} tilt={TILTS[i]} className="transition-transform duration-300 group-hover:rotate-0 group-hover:-translate-y-2 group-hover:border-[#7cff5b]/50">
+                <div className="relative aspect-[3/4] bg-[#1d1d24]">
+                  <LaunchImage src={v.images[2]} alt={`${LAUNCH.name} ${v.label} - frente`} className="absolute inset-0 h-full w-full transition-opacity duration-500 group-hover:opacity-0" />
+                  <LaunchImage src={v.images[1]} alt={`${LAUNCH.name} ${v.label} - espalda`} className="absolute inset-0 h-full w-full opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
+                </div>
+              </CardFrame>
+              <div className="mt-5 flex items-baseline justify-between gap-3 px-1">
                 <div>
-                  <h3 className="text-lg font-bold uppercase tracking-tight">{v.label}</h3>
+                  <h3 className="text-2xl font-black uppercase tracking-tight">{v.label}</h3>
                   <p className="text-xs text-white/50">Tallas {v.sizes}</p>
                 </div>
-                {LAUNCH.price !== null && <p className="font-bold">{formatCRC(LAUNCH.price)}</p>}
+                {LAUNCH.price !== null && <p className="text-lg font-black">{formatCRC(LAUNCH.price)}</p>}
               </div>
-              <p className="mt-3 inline-block border-b border-[#b6f23c] pb-0.5 text-xs font-bold uppercase tracking-[0.2em] text-[#b6f23c] group-hover:text-white">
+              <p className="mt-3 px-1 text-xs font-black uppercase tracking-[0.2em] text-[#7cff5b] group-hover:text-white">
                 Comprar ahora →
               </p>
             </Link>

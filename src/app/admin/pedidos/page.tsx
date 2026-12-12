@@ -226,7 +226,7 @@ export default function AdminOrders() {
                               <p className="text-sm">{item.product.name}</p>
                               <p className="text-[10px] text-white/30">Talla: {item.size || "—"} · Cant: {item.quantity}</p>
                               {item.customName && (
-                                <p className="mt-1 inline-block rounded bg-[#b6f23c] px-2 py-0.5 text-[11px] font-bold tracking-wide text-[#2a0a57]">
+                                <p className="mt-1 inline-block rounded bg-[#7cff5b] px-2 py-0.5 text-[11px] font-bold tracking-wide text-black">
                                   PERSONALIZAR: {item.customName} #{item.customNumber}
                                 </p>
                               )}

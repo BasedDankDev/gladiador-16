@@ -53,3 +53,11 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .launch-marquee { animation: none; }
 }
+
+/* Locos por Vos — estética "manicomio" */
+.font-marker {
+  font-family: var(--font-marker), "Comic Sans MS", cursive;
+}
+.launch-glow {
+  box-shadow: 0 0 0 1px rgba(124, 255, 91, 0.25), 0 0 60px rgba(25, 227, 192, 0.25), 0 0 140px rgba(91, 33, 182, 0.35);
+}
