@@ -8,7 +8,7 @@
 export const LAUNCH = {
   // TODO: confirmar nombre oficial y precio (en colones). Con price = null no se muestra precio.
   name: "Camiseta Saprissa Locos por Vos",
-  price: null as number | null,
+  price: 16900 as number | null,
   kicker: "Nuevo lanzamiento",
   headline: ["LOCOS", "POR VOS"],
   backLine: "Valientes por siempre",
