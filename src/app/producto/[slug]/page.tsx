@@ -96,8 +96,6 @@ export default function ProductPage({ params }: { params: Promise<{ slug: string
   const personalizing = canPersonalize && personalize;
   const personalizationReady = !personalizing || (customName.trim() !== "" && customNumber !== "");
   const unitPrice = product.price + (personalizing ? PERSONALIZATION_FEE : 0);
-  // Foto de la espalda con NOMBRE 00 (última del lanzamiento)
-  const backImage = allImages[allImages.length - 1];
 
   const handleAddToCart = () => {
     if (!personalizationReady) return;
@@ -164,7 +162,7 @@ export default function ProductPage({ params }: { params: Promise<{ slug: string
                 </div>
                 <div className="relative flex aspect-[3/4] w-full items-center justify-center bg-white/5">
                   {previewSide === "espalda" ? (
-                    <PersonalizePreview backImage={backImage} name={customName} number={customNumber} />
+                    <PersonalizePreview name={customName} number={customNumber} />
                   ) : (
                     <Image src={allImages[0]} alt={product.name} fill className="object-contain" sizes="(max-width: 768px) 100vw, 50vw" />
                   )}

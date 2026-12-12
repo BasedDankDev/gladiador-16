@@ -1,5 +1,6 @@
 "use client";
 
+import { Alfa_Slab_One, Bebas_Neue } from "next/font/google";
 import LaunchImage from "@/components/launch/LaunchImage";
 import {
   PERSONALIZATION_FEE,
@@ -10,46 +11,41 @@ import {
   countLetters,
 } from "@/lib/personalization";
 
-/** Vista previa: foto de la espalda con NOMBRE 00, y el texto del cliente encima. */
-export function PersonalizePreview({ backImage, name, number }: { backImage: string; name: string; number: string }) {
+// Letras parecidas a las de la camiseta (nombre con serifa gruesa, números altos y angostos)
+const slab = Alfa_Slab_One({ subsets: ["latin"], weight: "400" });
+const tall = Bebas_Neue({ subsets: ["latin"], weight: "400" });
+
+/** Espalda sin nombre ni número; la misma foto sirve para las tres versiones. */
+export const BLANK_BACK = "/lanzamiento/espalda-lisa.jpg";
+
+/** Vista previa: espalda lisa con el nombre y número del cliente donde va la estampa (foto 937x1678). */
+export function PersonalizePreview({ name, number }: { name: string; number: string }) {
   const shownName = name.trim() || "TU NOMBRE";
   const shownNumber = number || "00";
+  const nameFit = shownName.length > 6 ? { textLength: 380, lengthAdjust: "spacingAndGlyphs" as const } : {};
   return (
-    <div className="relative mx-auto aspect-[937/1666] h-full max-h-[600px] max-w-full">
-      <LaunchImage src={backImage} alt="Vista previa de la espalda personalizada" className="absolute inset-0 h-full w-full" />
-      {/* Coordenadas sobre la foto 937x1666 de la espalda con NOMBRE 00 */}
-      <svg viewBox="0 0 937 1666" className="pointer-events-none absolute inset-0 h-full w-full" aria-hidden="true">
-        <rect x="285" y="575" width="395" height="105" fill="#4b1696" />
-        <text
-          x="468"
-          y="662"
-          textAnchor="middle"
-          fill="white"
-          fontFamily="Georgia, 'Times New Roman', serif"
-          fontWeight="900"
-          fontSize="88"
-          {...(shownName.length > 7 ? { textLength: 380, lengthAdjust: "spacingAndGlyphs" } : {})}
-        >
+    <div className="relative mx-auto aspect-[937/1678] h-full max-h-[600px] max-w-full">
+      <LaunchImage src={BLANK_BACK} alt="Vista previa de la espalda personalizada" className="absolute inset-0 h-full w-full" />
+      <svg viewBox="0 0 937 1678" className="pointer-events-none absolute inset-0 h-full w-full" aria-hidden="true">
+        <text x="475" y="664" textAnchor="middle" fill="white" fontSize="96" className={slab.className} {...nameFit}>
           {shownName}
         </text>
-        <rect x="265" y="685" width="410" height="330" fill="#4b1696" />
         <text
-          x="470"
-          y="985"
+          x="472"
+          y="1030"
           textAnchor="middle"
           fill="white"
-          stroke="#4b1696"
-          strokeWidth="6"
+          stroke="#3b0f7a"
+          strokeWidth="5"
           paintOrder="stroke"
-          fontFamily="'Arial Narrow', Impact, 'Helvetica Neue', sans-serif"
-          fontWeight="900"
-          fontSize="330"
-          {...(shownNumber.length > 1 ? { textLength: 380, lengthAdjust: "spacingAndGlyphs" } : {})}
+          fontSize="440"
+          letterSpacing="12"
+          className={tall.className}
         >
           {shownNumber}
         </text>
       </svg>
-      <p className="absolute bottom-2 left-0 right-0 text-center text-[10px] text-white/50">Vista previa aproximada</p>
+      <p className="absolute bottom-2 left-0 right-0 text-center text-[10px] text-white/60">Vista previa aproximada</p>
     </div>
   );
 }
