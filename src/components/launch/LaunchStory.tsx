@@ -22,6 +22,7 @@ export default function LaunchStory() {
           <h2 className="font-marker text-5xl leading-[0.95] text-[#4cc552] sm:text-6xl lg:text-7xl">Personalízala</h2>
           <p className="mt-5 max-w-md text-white/75">
             Tu nombre y tu número en la espalda por +₡{PERSONALIZATION_FEE.toLocaleString("es-CR")}. Mirá cómo queda en vivo antes de comprar.
+            <span className="mt-2 block font-black uppercase tracking-[0.15em] text-[#7cff5b]">⚡ Entrega el mismo día</span>
           </p>
           <ul className="mt-8 space-y-3">
             {LAUNCH.details.map((d, i) => (

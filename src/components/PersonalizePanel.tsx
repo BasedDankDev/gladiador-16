@@ -5,7 +5,6 @@ import LaunchImage from "@/components/launch/LaunchImage";
 import {
   PERSONALIZATION_FEE,
   PERSONALIZATION_MAX_LETTERS,
-  PERSONALIZATION_EXTRA_DAYS,
   normalizeName,
   normalizeNumber,
   countLetters,
@@ -118,7 +117,7 @@ export default function PersonalizePanel({
           <ul className="list-disc space-y-1 pl-4 text-[11px] text-white/50">
             <li>Revisá bien la ortografía: se estampa tal cual lo escribís.</li>
             <li>Las camisetas personalizadas no tienen cambio ni devolución.</li>
-            <li>Suma {PERSONALIZATION_EXTRA_DAYS} días hábiles a la entrega.</li>
+            <li className="font-bold text-[#7cff5b]">⚡ Entrega el mismo día: ya están listas.</li>
           </ul>
         </div>
       )}

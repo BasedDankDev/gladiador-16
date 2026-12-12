@@ -24,6 +24,9 @@ export default function LaunchHero() {
             Locos por Vos
           </h1>
 
+          <p className="mt-6 inline-flex items-center gap-2 bg-[#7cff5b]/10 px-3 py-2 text-xs font-black uppercase tracking-[0.2em] text-[#7cff5b]">
+            ⚡ Ya están listas · Entrega el mismo día
+          </p>
           {LAUNCH.price !== null && <p className="mt-5 text-3xl font-black">{formatCRC(LAUNCH.price)}</p>}
 
           <div className="mt-7 flex flex-wrap gap-3">

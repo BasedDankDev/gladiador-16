@@ -361,7 +361,7 @@ export default function ProductPage({ params }: { params: Promise<{ slug: string
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
                   <path d="M5 12h14M12 5l7 7-7 7" />
                 </svg>
-                Envio a todo Costa Rica · Pago por SINPE Movil
+                {canPersonalize ? "⚡ Entrega el mismo día · Pago por SINPE Movil" : "Envio a todo Costa Rica · Pago por SINPE Movil"}
               </div>
 
               {/* Accordions */}

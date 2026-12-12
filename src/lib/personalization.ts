@@ -3,7 +3,6 @@ import { LAUNCH_VERSIONS } from "@/data/launch";
 
 export const PERSONALIZATION_FEE = 5000; // ₡ por camiseta
 export const PERSONALIZATION_MAX_LETTERS = 12;
-export const PERSONALIZATION_EXTRA_DAYS = "[X]"; // TODO: días hábiles extra de entrega
 
 const PERSONALIZABLE_SLUGS = new Set(LAUNCH_VERSIONS.map((v) => v.slug));
 

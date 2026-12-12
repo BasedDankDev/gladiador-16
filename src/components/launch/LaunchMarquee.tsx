@@ -1,4 +1,4 @@
-const PHRASE = ["VALIENTES POR SIEMPRE", "LOCOS POR VOS", "♠ ♦ ♣ ♥", "YA DISPONIBLE", "HA HA HA"];
+const PHRASE = ["VALIENTES POR SIEMPRE", "LOCOS POR VOS", "♠ ♦ ♣ ♥", "YA DISPONIBLE", "ENTREGA EL MISMO DÍA", "HA HA HA"];
 
 export default function LaunchMarquee() {
   const items = [...PHRASE, ...PHRASE, ...PHRASE];
