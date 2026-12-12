@@ -32,6 +32,7 @@ export type LaunchVersion = {
   slug: string; // producto en la tienda
   sizes: string;
   images: string[]; // [modelo, espalda, frente, espalda NOMBRE 00]
+  cardImage?: string; // foto de la tarjeta en la portada (por defecto: frente)
 };
 
 const imgs = (dir: string) => [1, 2, 3, 4].map((n) => `/lanzamiento/${dir}/${n}.jpg`);
@@ -39,7 +40,7 @@ const imgs = (dir: string) => [1, 2, 3, 4].map((n) => `/lanzamiento/${dir}/${n}.
 export const LAUNCH_VERSIONS: LaunchVersion[] = [
   { key: "hombre", label: "Hombre", slug: "locos-por-vos-hombre", sizes: "XS – XL", images: imgs("hombre") },
   { key: "mujer", label: "Mujer", slug: "locos-por-vos-mujer", sizes: "XS – XL", images: imgs("mujer") },
-  { key: "ninos", label: "Niños", slug: "locos-por-vos-ninos", sizes: "4 – 12 años", images: imgs("ninos") },
+  { key: "ninos", label: "Niños", slug: "locos-por-vos-ninos", sizes: "4 – 12 años", images: imgs("ninos"), cardImage: "/lanzamiento/ninos/1.jpg" },
 ];
 
 export function formatCRC(n: number) {

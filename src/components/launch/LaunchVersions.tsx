@@ -20,7 +20,7 @@ export default function LaunchVersions() {
             <Link key={v.key} href={`/producto/${v.slug}`} className="group block">
               <CardFrame suit={SUITS[i % SUITS.length]} tilt={TILTS[i]} className="transition-transform duration-300 group-hover:rotate-0 group-hover:-translate-y-2 group-hover:border-[#7cff5b]/50">
                 <div className="relative aspect-[3/4] bg-[#1d1d24]">
-                  <LaunchImage src={v.images[2]} alt={`${LAUNCH.name} ${v.label} - frente`} className="absolute inset-0 h-full w-full transition-opacity duration-500 group-hover:opacity-0" />
+                  <LaunchImage src={v.cardImage ?? v.images[2]} alt={`${LAUNCH.name} ${v.label}`} className="absolute inset-0 h-full w-full transition-opacity duration-500 group-hover:opacity-0" />
                   <LaunchImage src={v.images[1]} alt={`${LAUNCH.name} ${v.label} - espalda`} className="absolute inset-0 h-full w-full opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
                 </div>
               </CardFrame>
