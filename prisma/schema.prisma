@@ -23,7 +23,7 @@ model Product {
   id          String      @id @default(cuid())
   name        String
   slug        String      @unique
-  brand       String      @default("GALERIA 16")
+  brand       String      @default("GLADIADOR 16")
   price       Int
   image       String
   images      String?
@@ -70,4 +70,6 @@ model OrderItem {
   price     Int
   size      String?
   color     String?
+  customName   String?
+  customNumber String?
 }

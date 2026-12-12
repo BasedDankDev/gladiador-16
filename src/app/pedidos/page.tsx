@@ -11,6 +11,8 @@ interface OrderItem {
   quantity: number;
   price: number;
   size: string | null;
+  customName?: string | null;
+  customNumber?: string | null;
   product: { name: string; image: string };
 }
 
@@ -87,6 +89,7 @@ export default function PedidosPage() {
                         <span key={item.id}>
                           {item.product.name} x{item.quantity}
                           {item.size ? ` (${item.size})` : ""}
+                          {item.customName ? ` · ${item.customName} #${item.customNumber}` : ""}
                           {" · "}
                         </span>
                       ))}

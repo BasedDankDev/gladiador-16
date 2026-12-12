@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 // <img> simple con respaldo morado mientras las fotos del lanzamiento no estén subidas.
 export default function LaunchImage({
@@ -15,6 +15,13 @@ export default function LaunchImage({
   priority?: boolean;
 }) {
   const [failed, setFailed] = useState(false);
+  const ref = useRef<HTMLImageElement>(null);
+
+  // Si la imagen falló antes de que React cargara, onError nunca se dispara.
+  useEffect(() => {
+    const img = ref.current;
+    if (img && img.complete && img.naturalWidth === 0) setFailed(true); // eslint-disable-line react-hooks/set-state-in-effect
+  }, [src]);
 
   if (failed) {
     return (
@@ -31,6 +38,7 @@ export default function LaunchImage({
   return (
     // eslint-disable-next-line @next/next/no-img-element
     <img
+      ref={ref}
       src={src}
       alt={alt}
       loading={priority ? "eager" : "lazy"}

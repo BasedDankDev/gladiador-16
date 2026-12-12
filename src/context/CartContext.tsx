@@ -11,13 +11,20 @@ export interface CartItem {
   size?: string;
   color?: string;
   slug: string;
+  customName?: string;
+  customNumber?: string;
+}
+
+/** Identifica una línea del carrito: mismo producto con otra talla o nombre/número es otra línea. */
+export function cartLineKey(i: Pick<CartItem, "productId" | "size" | "customName" | "customNumber">) {
+  return [i.productId, i.size || "", i.customName || "", i.customNumber || ""].join("|");
 }
 
 interface CartContextType {
   items: CartItem[];
   addItem: (item: CartItem) => void;
-  removeItem: (productId: string) => void;
-  updateQuantity: (productId: string, quantity: number) => void;
+  removeItem: (lineKey: string) => void;
+  updateQuantity: (lineKey: string, quantity: number) => void;
   clearCart: () => void;
   total: number;
   itemCount: number;
@@ -44,12 +51,11 @@ export function CartProvider({ children }: { children: ReactNode }) {
 
   const addItem = (item: CartItem) => {
     setItems((prev) => {
-      const existing = prev.find((i) => i.productId === item.productId && i.size === item.size);
+      const key = cartLineKey(item);
+      const existing = prev.find((i) => cartLineKey(i) === key);
       if (existing) {
         return prev.map((i) =>
-          i.productId === item.productId && i.size === item.size
-            ? { ...i, quantity: i.quantity + item.quantity }
-            : i
+          cartLineKey(i) === key ? { ...i, quantity: i.quantity + item.quantity } : i
         );
       }
       return [...prev, item];
@@ -57,17 +63,17 @@ export function CartProvider({ children }: { children: ReactNode }) {
     setIsOpen(true);
   };
 
-  const removeItem = (productId: string) => {
-    setItems((prev) => prev.filter((i) => i.productId !== productId));
+  const removeItem = (lineKey: string) => {
+    setItems((prev) => prev.filter((i) => cartLineKey(i) !== lineKey));
   };
 
-  const updateQuantity = (productId: string, quantity: number) => {
+  const updateQuantity = (lineKey: string, quantity: number) => {
     if (quantity <= 0) {
-      removeItem(productId);
+      removeItem(lineKey);
       return;
     }
     setItems((prev) =>
-      prev.map((i) => (i.productId === productId ? { ...i, quantity } : i))
+      prev.map((i) => (cartLineKey(i) === lineKey ? { ...i, quantity } : i))
     );
   };
 

@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { useSession } from "next-auth/react";
 import { useRouter } from "next/navigation";
-import { useCart } from "@/context/CartContext";
+import { useCart, cartLineKey } from "@/context/CartContext";
 import Header from "@/components/Header";
 import Link from "next/link";
 
@@ -101,6 +101,8 @@ export default function CheckoutPage() {
             quantity: i.quantity,
             size: i.size,
             color: i.color,
+            customName: i.customName,
+            customNumber: i.customNumber,
           })),
           shippingName: form.nombre,
           shippingLastName: form.apellidos,
@@ -303,9 +305,9 @@ export default function CheckoutPage() {
 
                   {/* Items */}
                   {items.map((item) => (
-                    <div key={`${item.productId}-${item.size}`} className="flex justify-between py-2.5 border-b border-black/[0.05]">
+                    <div key={cartLineKey(item)} className="flex justify-between py-2.5 border-b border-black/[0.05]">
                       <span className="text-sm text-black/70">
-                        {item.name}{item.size ? ` (${item.size})` : ""} × {item.quantity}
+                        {item.name}{item.size ? ` (${item.size})` : ""}{item.customName ? ` · ${item.customName} #${item.customNumber}` : ""} × {item.quantity}
                       </span>
                       <span className="text-sm font-medium">₡{(item.price * item.quantity).toLocaleString()},00</span>
                     </div>

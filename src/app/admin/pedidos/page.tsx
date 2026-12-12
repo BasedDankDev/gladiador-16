@@ -225,6 +225,11 @@ export default function AdminOrders() {
                             <div className="flex-1">
                               <p className="text-sm">{item.product.name}</p>
                               <p className="text-[10px] text-white/30">Talla: {item.size || "—"} · Cant: {item.quantity}</p>
+                              {item.customName && (
+                                <p className="mt-1 inline-block rounded bg-[#b6f23c] px-2 py-0.5 text-[11px] font-bold tracking-wide text-[#2a0a57]">
+                                  PERSONALIZAR: {item.customName} #{item.customNumber}
+                                </p>
+                              )}
                             </div>
                             <p className="text-sm font-medium">₡{(item.price * item.quantity).toLocaleString()}</p>
                           </div>

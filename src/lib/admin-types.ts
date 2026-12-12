@@ -3,6 +3,8 @@ export interface OrderItem {
   quantity: number;
   price: number;
   size: string | null;
+  customName?: string | null;
+  customNumber?: string | null;
   color: string | null;
   product: { name: string; slug: string; image: string };
 }

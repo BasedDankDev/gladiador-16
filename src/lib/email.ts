@@ -6,7 +6,14 @@ interface OrderEmailData {
   orderId: string;
   customerName: string;
   customerEmail: string;
-  items: { name: string; quantity: number; price: number; size?: string | null }[];
+  items: {
+    name: string;
+    quantity: number;
+    price: number;
+    size?: string | null;
+    customName?: string | null;
+    customNumber?: string | null;
+  }[];
   subtotal: number;
   shippingCost: number;
   total: number;
@@ -30,7 +37,7 @@ export async function sendOrderConfirmationEmail(data: OrderEmailData) {
       (item) =>
         `<tr>
           <td style="padding:10px 0;border-bottom:1px solid #eee;font-size:14px;">
-            ${item.name}${item.size ? ` (${item.size})` : ""}
+            ${item.name}${item.size ? ` (${item.size})` : ""}${item.customName ? `<br/><span style="font-size:12px;color:#5b1fa6;font-weight:bold;">Personalizada: ${escapeHtml(item.customName)} #${escapeHtml(item.customNumber || "")}</span>` : ""}
           </td>
           <td style="padding:10px 0;border-bottom:1px solid #eee;text-align:center;font-size:14px;">${item.quantity}</td>
           <td style="padding:10px 0;border-bottom:1px solid #eee;text-align:right;font-size:14px;">₡${(item.price * item.quantity).toLocaleString()},00</td>
@@ -192,7 +199,7 @@ function buildAdminEmail(data: OrderEmailData, orderNumber: string, date: string
       (item) =>
         `<tr>
           <td style="padding:10px 0;border-bottom:1px solid #eee;font-size:14px;">
-            ${item.name}${item.size ? ` (${item.size})` : ""}
+            ${item.name}${item.size ? ` (${item.size})` : ""}${item.customName ? `<br/><span style="font-size:12px;color:#5b1fa6;font-weight:bold;">Personalizada: ${escapeHtml(item.customName)} #${escapeHtml(item.customNumber || "")}</span>` : ""}
           </td>
           <td style="padding:10px 0;border-bottom:1px solid #eee;text-align:center;font-size:14px;">${item.quantity}</td>
           <td style="padding:10px 0;border-bottom:1px solid #eee;text-align:right;font-size:14px;">₡${(item.price * item.quantity).toLocaleString()},00</td>
@@ -237,4 +244,8 @@ function buildAdminEmail(data: OrderEmailData, orderNumber: string, date: string
       </div>
     </div>
   `;
+}
+
+function escapeHtml(s: string) {
+  return s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
 }

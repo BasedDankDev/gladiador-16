@@ -19,7 +19,7 @@ async function main() {
       badge: "NUEVO",
       variants: v.key === "ninos" ? "5 Edades" : "5 Tallas",
       category: v.key,
-      productType: "lanzamiento",
+      productType: "lanzamiento", // sin descripción estándar; ver src/lib/product-descriptions.ts
       inStock: true,
     };
     const existing = await prisma.product.findUnique({ where: { slug: v.slug } });

@@ -6,6 +6,8 @@ import Link from "next/link";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { useCart } from "@/context/CartContext";
+import PersonalizePanel, { PersonalizePreview } from "@/components/PersonalizePanel";
+import { isPersonalizable, PERSONALIZATION_FEE } from "@/lib/personalization";
 import { addViewedProduct, clearViewedProduct } from "@/hooks/useViewedProducts";
 import {
   PRODUCT_DESCRIPTIONS,
@@ -44,6 +46,10 @@ export default function ProductPage({ params }: { params: Promise<{ slug: string
   const [added, setAdded] = useState(false);
   const [openAccordion, setOpenAccordion] = useState<AccordionKey | null>("description");
   const { addItem } = useCart();
+  const [personalize, setPersonalize] = useState(false);
+  const [customName, setCustomName] = useState("");
+  const [customNumber, setCustomNumber] = useState("");
+  const [previewSide, setPreviewSide] = useState<"frente" | "espalda">("espalda");
 
   const isKids = product?.category === "ninos";
   const sizeOptions = isKids ? KIDS_SIZES : SIZES;
@@ -86,15 +92,24 @@ export default function ProductPage({ params }: { params: Promise<{ slug: string
     ? JSON.parse(product.images)
     : [product.image];
 
+  const canPersonalize = isPersonalizable(product.slug);
+  const personalizing = canPersonalize && personalize;
+  const personalizationReady = !personalizing || (customName.trim() !== "" && customNumber !== "");
+  const unitPrice = product.price + (personalizing ? PERSONALIZATION_FEE : 0);
+  // Foto de la espalda con NOMBRE 00 (última del lanzamiento)
+  const backImage = allImages[allImages.length - 1];
+
   const handleAddToCart = () => {
+    if (!personalizationReady) return;
     addItem({
       productId: product.id,
       name: product.name,
-      price: product.price,
+      price: unitPrice,
       image: product.image,
       quantity,
       size: selectedSize,
       slug: product.slug,
+      ...(personalizing ? { customName: customName.trim(), customNumber } : {}),
     });
     setAdded(true);
     setTimeout(() => setAdded(false), 2000);
@@ -131,6 +146,31 @@ export default function ProductPage({ params }: { params: Promise<{ slug: string
             </div>
 
             {/* Center — Main image */}
+            {personalizing ? (
+              <div className="relative">
+                <div className="mb-3 flex items-center gap-2">
+                  {(["frente", "espalda"] as const).map((side) => (
+                    <button
+                      key={side}
+                      onClick={() => setPreviewSide(side)}
+                      className={`px-4 py-2 text-xs font-bold capitalize ${
+                        previewSide === side ? "bg-white text-black" : "border border-white/20 text-white/70"
+                      }`}
+                    >
+                      {side}
+                    </button>
+                  ))}
+                  <span className="ml-auto text-[10px] uppercase tracking-[0.2em] text-white/40">Vista previa en vivo</span>
+                </div>
+                <div className="relative flex aspect-[3/4] w-full items-center justify-center bg-white/5">
+                  {previewSide === "espalda" ? (
+                    <PersonalizePreview backImage={backImage} name={customName} number={customNumber} />
+                  ) : (
+                    <Image src={allImages[0]} alt={product.name} fill className="object-contain" sizes="(max-width: 768px) 100vw, 50vw" />
+                  )}
+                </div>
+              </div>
+            ) : (
             <div className="relative">
               <button
                 onClick={() => setLightbox(selectedImage)}
@@ -199,11 +239,18 @@ export default function ProductPage({ params }: { params: Promise<{ slug: string
               </div>
             </div>
 
+            )}
+
             {/* Right — Product details */}
             <div className="flex flex-col">
               <p className="text-[10px] text-white/40 tracking-[0.2em] uppercase">{product.brand}</p>
               <h1 className="text-xl sm:text-2xl font-black tracking-tight uppercase mt-1">{product.name}</h1>
-              <p className="text-xl sm:text-2xl font-bold mt-2 sm:mt-3">₡{product.price.toLocaleString()}</p>
+              <p className="text-xl sm:text-2xl font-bold mt-2 sm:mt-3">₡{unitPrice.toLocaleString()}</p>
+              {personalizing && (
+                <p className="text-[11px] text-white/40 mt-1">
+                  Camiseta ₡{product.price.toLocaleString()} + personalización ₡{PERSONALIZATION_FEE.toLocaleString()}
+                </p>
+              )}
               {product.variants && (
                 <p className="text-[11px] text-white/40 mt-1">{product.variants}</p>
               )}
@@ -228,6 +275,20 @@ export default function ProductPage({ params }: { params: Promise<{ slug: string
                 </div>
               </div>
 
+              {canPersonalize && (
+                <PersonalizePanel
+                  enabled={personalize}
+                  onToggle={(v) => {
+                    setPersonalize(v);
+                    if (v) setPreviewSide("espalda");
+                  }}
+                  name={customName}
+                  number={customNumber}
+                  onName={setCustomName}
+                  onNumber={setCustomNumber}
+                />
+              )}
+
               {/* Quantity */}
               <div className="mt-5 sm:mt-6">
                 <p className="text-[10px] uppercase tracking-wider text-white/50 mb-3">Cantidad</p>
@@ -251,9 +312,9 @@ export default function ProductPage({ params }: { params: Promise<{ slug: string
               {/* Add to Cart */}
               <button
                 onClick={handleAddToCart}
-                disabled={!product.inStock}
+                disabled={!product.inStock || !personalizationReady}
                 className={`mt-6 sm:mt-8 w-full text-xs font-bold tracking-[0.2em] uppercase py-4 rounded-lg flex items-center justify-center gap-2 transition-colors ${
-                  !product.inStock
+                  !product.inStock || !personalizationReady
                     ? "bg-white/10 text-white/30 cursor-not-allowed"
                     : added
                     ? "bg-green-600 text-white"
@@ -265,8 +326,15 @@ export default function ProductPage({ params }: { params: Promise<{ slug: string
                   <line x1="3" y1="6" x2="21" y2="6" />
                   <path d="M16 10a4 4 0 0 1-8 0" />
                 </svg>
-                {!product.inStock ? "AGOTADO" : added ? "AGREGADO AL CARRITO!" : "AGREGAR AL CARRITO"}
+                {!product.inStock
+                  ? "AGOTADO"
+                  : added
+                  ? "AGREGADO AL CARRITO!"
+                  : `AGREGAR AL CARRITO · ₡${(unitPrice * quantity).toLocaleString()}`}
               </button>
+              {!personalizationReady && (
+                <p className="mt-2 text-[11px] text-[#b6f23c]">Escribí el nombre y el número para agregarla al carrito.</p>
+              )}
 
               {/* Shipping note */}
               <div className="mt-6 flex items-center gap-2 text-[11px] text-white/40">

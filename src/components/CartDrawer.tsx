@@ -1,6 +1,6 @@
 "use client";
 
-import { useCart } from "@/context/CartContext";
+import { useCart, cartLineKey } from "@/context/CartContext";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -40,30 +40,33 @@ export default function CartDrawer() {
             <p className="text-white/40 text-sm text-center mt-12">Tu carrito está vacío</p>
           ) : (
             items.map((item) => (
-              <div key={item.productId + (item.size || "")} className="flex gap-4">
+              <div key={cartLineKey(item)} className="flex gap-4">
                 <div className="relative w-20 h-20 bg-white/5 shrink-0">
                   <Image src={item.image} alt={item.name} fill className="object-cover" sizes="80px" />
                 </div>
                 <div className="flex-1 min-w-0">
                   <h3 className="text-xs font-medium uppercase truncate">{item.name}</h3>
                   {item.size && <p className="text-[10px] text-white/40 mt-0.5">Talla: {item.size}</p>}
+                  {item.customName && (
+                    <p className="text-[10px] text-[#b6f23c] mt-0.5">Personalizada: {item.customName} #{item.customNumber}</p>
+                  )}
                   <p className="text-sm font-medium mt-1">₡{item.price.toLocaleString()}</p>
                   <div className="flex items-center gap-3 mt-2">
                     <button
-                      onClick={() => updateQuantity(item.productId, item.quantity - 1)}
+                      onClick={() => updateQuantity(cartLineKey(item), item.quantity - 1)}
                       className="w-6 h-6 border border-white/20 flex items-center justify-center text-xs hover:border-white"
                     >
                       −
                     </button>
                     <span className="text-xs">{item.quantity}</span>
                     <button
-                      onClick={() => updateQuantity(item.productId, item.quantity + 1)}
+                      onClick={() => updateQuantity(cartLineKey(item), item.quantity + 1)}
                       className="w-6 h-6 border border-white/20 flex items-center justify-center text-xs hover:border-white"
                     >
                       +
                     </button>
                     <button
-                      onClick={() => removeItem(item.productId)}
+                      onClick={() => removeItem(cartLineKey(item))}
                       className="ml-auto text-white/30 hover:text-red-400 text-xs"
                     >
                       Eliminar

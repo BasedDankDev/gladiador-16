@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/db";
 import { sendOrderConfirmationEmail } from "@/lib/email";
+import { isPersonalizable, parsePersonalization, PERSONALIZATION_FEE } from "@/lib/personalization";
 
 export async function POST(req: Request) {
   try {
@@ -24,18 +25,39 @@ export async function POST(req: Request) {
     });
 
     let total = 0;
-    const orderItems = items.map((item: { productId: string; quantity: number; size?: string; color?: string }) => {
-      const product = products.find((p) => p.id === item.productId);
-      if (!product) throw new Error("Producto no encontrado");
-      total += product.price * item.quantity;
-      return {
-        productId: item.productId,
-        quantity: item.quantity,
-        price: product.price,
-        size: item.size || null,
-        color: item.color || null,
-      };
-    });
+    type IncomingItem = {
+      productId: string;
+      quantity: number;
+      size?: string;
+      color?: string;
+      customName?: unknown;
+      customNumber?: unknown;
+    };
+    let orderItems;
+    try {
+      orderItems = items.map((item: IncomingItem) => {
+        const product = products.find((p) => p.id === item.productId);
+        if (!product) throw new Error("Producto no encontrado");
+        const quantity = Math.floor(Number(item.quantity));
+        if (!Number.isFinite(quantity) || quantity < 1) throw new Error("Cantidad inválida");
+        const custom = parsePersonalization(item.customName, item.customNumber);
+        if (custom && !isPersonalizable(product.slug)) throw new Error("Este producto no se puede personalizar");
+        // Precio unitario desde la base de datos (+ recargo de personalización)
+        const unitPrice = product.price + (custom ? PERSONALIZATION_FEE : 0);
+        total += unitPrice * quantity;
+        return {
+          productId: item.productId,
+          quantity,
+          price: unitPrice,
+          size: item.size || null,
+          color: item.color || null,
+          customName: custom?.customName ?? null,
+          customNumber: custom?.customNumber ?? null,
+        };
+      });
+    } catch (e) {
+      return NextResponse.json({ error: (e as Error).message }, { status: 400 });
+    }
 
     const SHIPPING_COST = 1950;
     const FREE_SHIPPING_THRESHOLD = 25000;
@@ -73,6 +95,8 @@ export async function POST(req: Request) {
           quantity: i.quantity,
           price: i.price,
           size: i.size,
+          customName: i.customName,
+          customNumber: i.customNumber,
         })),
         subtotal: total,
         shippingCost,

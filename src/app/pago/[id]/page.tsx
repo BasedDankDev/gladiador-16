@@ -68,6 +68,8 @@ interface OrderData {
     quantity: number;
     price: number;
     size: string | null;
+    customName?: string | null;
+    customNumber?: string | null;
     product: { name: string; image: string };
   }[];
 }
@@ -236,7 +238,7 @@ export default function PagoPage({ params }: { params: Promise<{ id: string }> }
             {order.items.map((item) => (
               <div key={item.id} className="flex justify-between px-6 py-3 border-b border-black/[0.05]">
                 <span className="text-sm text-black/70">
-                  {item.product.name}{item.size ? ` (${item.size})` : ""} × {item.quantity}
+                  {item.product.name}{item.size ? ` (${item.size})` : ""}{item.customName ? ` · ${item.customName} #${item.customNumber}` : ""} × {item.quantity}
                 </span>
                 <span className="text-sm font-medium">₡{(item.price * item.quantity).toLocaleString()},00</span>
               </div>

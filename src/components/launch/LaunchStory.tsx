@@ -1,6 +1,7 @@
 import Link from "next/link";
 import LaunchImage from "./LaunchImage";
 import { LAUNCH, LAUNCH_VERSIONS } from "@/data/launch";
+import { PERSONALIZATION_FEE } from "@/lib/personalization";
 
 export default function LaunchStory() {
   const [hombre, mujer, ninos] = LAUNCH_VERSIONS;
@@ -25,11 +26,17 @@ export default function LaunchStory() {
               </li>
             ))}
           </ul>
+          <div className="mt-8 border-l-4 border-[#b6f23c] bg-black/30 p-4">
+            <p className="text-lg font-black uppercase tracking-tight">Personalízala</p>
+            <p className="text-sm text-white/75">
+              Tu nombre y tu número en la espalda por +₡{PERSONALIZATION_FEE.toLocaleString("es-CR")}. Mirá cómo queda en vivo antes de comprar.
+            </p>
+          </div>
           <Link
             href={`/producto/${hombre.slug}`}
             className="mt-10 inline-block bg-[#b6f23c] px-8 py-4 text-xs font-bold uppercase tracking-[0.2em] text-[#2a0a57] transition-transform hover:scale-[1.03]"
           >
-            La quiero
+            Personalizar la mía
           </Link>
         </div>
       </div>
