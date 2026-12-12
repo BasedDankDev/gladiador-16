@@ -38,7 +38,7 @@ export type LaunchVersion = {
 const imgs = (dir: string) => [1, 2, 3, 4].map((n) => `/lanzamiento/${dir}/${n}.jpg`);
 
 export const LAUNCH_VERSIONS: LaunchVersion[] = [
-  { key: "hombre", label: "Hombre", slug: "locos-por-vos-hombre", sizes: "XS – XL", images: imgs("hombre") },
+  { key: "hombre", label: "Hombre", slug: "locos-por-vos-hombre", sizes: "XS – XL", images: imgs("hombre"), cardImage: "/lanzamiento/hombre/1.jpg" },
   { key: "mujer", label: "Mujer", slug: "locos-por-vos-mujer", sizes: "XS – XL", images: imgs("mujer") },
   { key: "ninos", label: "Niños", slug: "locos-por-vos-ninos", sizes: "4 – 12 años", images: imgs("ninos"), cardImage: "/lanzamiento/ninos/1.jpg" },
 ];
