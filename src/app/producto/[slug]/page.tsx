@@ -38,6 +38,7 @@ type AccordionKey = "description" | "composition" | "sizing";
 export default function ProductPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = use(params);
   const [product, setProduct] = useState<Product | null>(null);
+  const [loadState, setLoadState] = useState<"loading" | "notfound" | "error">("loading");
   const [related, setRelated] = useState<Product[]>([]);
   const [selectedImage, setSelectedImage] = useState(0);
   const [lightbox, setLightbox] = useState<number | null>(null);
@@ -62,9 +63,13 @@ export default function ProductPage({ params }: { params: Promise<{ slug: string
 
   useEffect(() => {
     fetch("/api/products")
-      .then((r) => r.json())
+      .then((r) => {
+        if (!r.ok) throw new Error(`HTTP ${r.status}`);
+        return r.json();
+      })
       .then((products: Product[]) => {
         const found = products.find((p) => p.slug === slug);
+        if (!found) setLoadState("notfound");
         if (found) {
           setProduct(found);
           addViewedProduct(slug);
@@ -74,15 +79,32 @@ export default function ProductPage({ params }: { params: Promise<{ slug: string
           setRelated([...sameCategory, ...others].slice(0, 5));
         }
         setSelectedImage(0);
-      });
+      })
+      .catch(() => setLoadState("error"));
   }, [slug]);
 
   if (!product) {
     return (
       <>
         <Header />
-        <main className="min-h-screen bg-black flex items-center justify-center">
-          <p className="text-white/40">Cargando...</p>
+        <main className="min-h-screen bg-black flex flex-col items-center justify-center gap-4 px-6 text-center">
+          {loadState === "loading" && <p className="text-white/40">Cargando...</p>}
+          {loadState === "notfound" && (
+            <>
+              <p className="text-lg font-bold uppercase">Este producto no está disponible</p>
+              <Link href="/tienda" className="text-xs uppercase tracking-[0.2em] text-gold hover:underline">
+                Ver la tienda
+              </Link>
+            </>
+          )}
+          {loadState === "error" && (
+            <>
+              <p className="text-lg font-bold uppercase">No pudimos cargar el producto</p>
+              <button onClick={() => location.reload()} className="text-xs uppercase tracking-[0.2em] text-gold hover:underline">
+                Intentar de nuevo
+              </button>
+            </>
+          )}
         </main>
       </>
     );
