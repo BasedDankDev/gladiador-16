@@ -38,3 +38,18 @@ body {
 .scrollbar-hide::-webkit-scrollbar {
   display: none;
 }
+
+/* Lanzamiento Locos por Vos */
+.launch-ha-bg {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='120'%3E%3Cg fill='%23000' fill-opacity='0.18' font-family='Arial Black,Arial' font-weight='900' font-size='22'%3E%3Ctext x='6' y='34' transform='rotate(-12 6 34)'%3EHA HA%3C/text%3E%3Ctext x='84' y='96' transform='rotate(-12 84 96)'%3EHA%3C/text%3E%3C/g%3E%3C/svg%3E");
+}
+@keyframes launch-marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.launch-marquee {
+  animation: launch-marquee 30s linear infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .launch-marquee { animation: none; }
+}

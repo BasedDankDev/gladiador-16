@@ -87,6 +87,7 @@ const megaMenus: Record<string, MenuContent> = {
       {
         title: "Polos",
         items: [
+          { label: "Locos por Vos (Nuevo)", href: "/producto/locos-por-vos-hombre" },
           { label: "Polo Retro Saprissa", href: "/producto/polo-retro-hombre" },
           { label: "Polo Modernista Saprissa", href: "/producto/polo-modernista-hombre" },
         ],
@@ -116,6 +117,7 @@ const megaMenus: Record<string, MenuContent> = {
       {
         title: "Polos Crop",
         items: [
+          { label: "Locos por Vos (Nuevo)", href: "/producto/locos-por-vos-mujer" },
           { label: "Polo Modernista Crop Saprissa", href: "/producto/polo-modernista-crop-mujer" },
           { label: "Polo Retro Crop", href: "/producto/polo-retro-crop-mujer" },
         ],
@@ -146,6 +148,7 @@ const megaMenus: Record<string, MenuContent> = {
         title: "Estilo",
         items: [
           { label: "Adidas Local Niños", href: "/producto/adidas-local-ninos" },
+          { label: "Locos por Vos Niños (Nuevo)", href: "/producto/locos-por-vos-ninos" },
           { label: "Polo Modernista Saprissa Niños", href: "/producto/polo-modernista-ninos" },
         ],
       },

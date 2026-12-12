@@ -1,5 +1,8 @@
 import Header from "@/components/Header";
-import Hero from "@/components/Hero";
+import LaunchHero from "@/components/launch/LaunchHero";
+import LaunchMarquee from "@/components/launch/LaunchMarquee";
+import LaunchVersions from "@/components/launch/LaunchVersions";
+import LaunchStory from "@/components/launch/LaunchStory";
 import FeaturedGrid from "@/components/FeaturedGrid";
 import DeliveryBanner from "@/components/DeliveryBanner";
 import RelatedResources from "@/components/RelatedResources";
@@ -11,7 +14,12 @@ export default function Home() {
     <>
       <Header />
       <main>
-        <Hero />
+        <LaunchHero />
+        <LaunchMarquee />
+        <LaunchVersions />
+        <LaunchStory />
+        <LaunchMarquee />
+        {/* Resto de la tienda */}
         <FeaturedGrid />
         <StillInterested />
         <DeliveryBanner />
