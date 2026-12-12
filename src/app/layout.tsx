@@ -13,7 +13,7 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "Galeria 16 | Camisetas de colección",
+  title: "Gladiador 16 | Camisetas de colección",
   description: "Camisetas de colección — cada pieza, una galería. Envíos a todo Costa Rica.",
 };
 

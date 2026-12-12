@@ -28,7 +28,7 @@ const emptyForm = {
   images: "",
   badge: "",
   category: "general",
-  brand: "GALERIA 16",
+  brand: "GLADIADOR 16",
   inStock: true,
 };
 

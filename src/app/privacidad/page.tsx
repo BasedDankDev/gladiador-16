@@ -14,7 +14,7 @@ export default function Privacidad() {
 
           <div className="space-y-6 text-base text-gray-700 leading-relaxed">
             <p>
-              En Galeria 16 valoramos tu privacidad. Esta politica describe como recopilamos, usamos y protegemos tu informacion personal cuando utilizas nuestro sitio web.
+              En Gladiador 16 valoramos tu privacidad. Esta politica describe como recopilamos, usamos y protegemos tu informacion personal cuando utilizas nuestro sitio web.
             </p>
 
             <h2 className="text-xl font-bold text-black pt-2">Informacion que recopilamos</h2>
